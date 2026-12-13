@@ -1,0 +1,1381 @@
+{
+ "generatedAt": "2026-12-13 20:10:17",
+ "results": [
+  {
+   "meta": {
+    "fps": 60.00000000000021,
+    "fpsSource": "Conteneur (table des timestamps)",
+    "frames": 240,
+    "codec": "avc1",
+    "w": 720,
+    "h": 1280,
+    "duration": 4,
+    "rotation": 0
+   },
+   "tProbe": 550.0999999996275,
+   "tRun": 5336.4000000003725,
+   "stages": [
+    "bar-back",
+    "frames",
+    "compute",
+    "calib",
+    "segment",
+    "biomech",
+    "analysis",
+    "report"
+   ],
+   "n": 240,
+   "lost": 0,
+   "trackBias": [
+    0.1024502588135481,
+    0.3840478691868943,
+    0.21583251071030768,
+    0.511454402186642
+   ],
+   "trackErr": {
+    "mae": 0.5688082592949885,
+    "max": 1.4182321764589565,
+    "p95": 1.0989861904263565
+   },
+   "vy": {
+    "mae": 0.011383345511125435,
+    "bias": -0.0005004337543779641,
+    "rmse": 0.02203627725281235
+   },
+   "h": {
+    "mae": 0.0013954467361686864
+   },
+   "scores": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0.994,
+    0.995,
+    0.997,
+    0.997,
+    0.998,
+    0.999
+   ],
+   "st": [
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured"
+   ],
+   "bxs": [
+    360.4972574454865,
+    360.4981566050737,
+    360.4988277978996,
+    360.498682694398,
+    360.4991865697974,
+    360.49925278643036,
+    360.46334318055955,
+    360.4706657938882,
+    360.47568012600476,
+    360.4786803700597,
+    360.48282276260744,
+    360.4856923484442
+   ],
+   "cm": "webcodecs",
+   "ce": null,
+   "reps": 1,
+   "kind": "floor",
+   "events": {
+    "liftoff": 0.6,
+    "setup": 0,
+    "peakH": 1.4833333333333334,
+    "peakV": 1.25,
+    "kneePass": 0.95,
+    "transitionEnd": 1.0666666666666667,
+    "catch": 1.65,
+    "stab": 1.65,
+    "recoveryEnd": 2.95
+   },
+   "mqs": null,
+   "coverage": 0.31,
+   "dqs": 97,
+   "unit": "m",
+   "warnings": [
+    "Pose non analys\u00e9e (moteur indisponible ou d\u00e9sactiv\u00e9)."
+   ],
+   "cmp": {
+    "bar_vy_max": {
+     "est": 2.194837504202231,
+     "truth": 2.257566,
+     "err": -0.0627284957977694,
+     "conf": "high"
+    },
+    "bar_h_max": {
+     "est": 0.8927536874157231,
+     "truth": 0.8948550000000001,
+     "err": -0.0021013125842769265,
+     "conf": "high"
+    },
+    "bar_drop": {
+     "est": 0.09798686481466912,
+     "truth": 0.09985500000000003,
+     "err": -0.0018681351853309103,
+     "conf": "high"
+    },
+    "bar_x_first": {
+     "est": -0.02232173096842216,
+     "truth": -0.03,
+     "err": 0.007678269031577839,
+     "conf": "medium"
+    },
+    "bar_x_range": {
+     "est": 0.06138290502742727,
+     "truth": 0.059958000000000004,
+     "err": 0.001424905027427266,
+     "conf": "high"
+    }
+   },
+   "review": true,
+   "reportErrs": null,
+   "summary": "Snatch \u00e0 60 kg (88 % du PR de r\u00e9f\u00e9rence, approximatif), r\u00e9p\u00e9tition 1/1 : Motion Quality Score non calcul\u00e9 (couverture 31 %), qualit\u00e9 des donn\u00e9es 97/100. Points forts mesur\u00e9s : D\u00e9placement horizontal au 1er tirage : -2 cm ; Baisse de vitesse pendant la transition : 16 %. Facteur limitant principal : Projection horizontale de la barre vers l'avant au second tirage : 6 cm. Priorit\u00e9 : \u00ab Pousse le sol, reste vertical \u00bb.",
+   "triggered": [
+    "SN-FWD"
+   ],
+   "cls": null,
+   "variant": "base60",
+   "label": "60 i/s, bruit 6, cam\u00e9ra fixe (r\u00e9f\u00e9rence)",
+   "opts": {},
+   "pageErrors": []
+  },
+  {
+   "meta": {
+    "fps": 30.000000000000007,
+    "fpsSource": "Conteneur (table des timestamps)",
+    "frames": 120,
+    "codec": "avc1",
+    "w": 720,
+    "h": 1280,
+    "duration": 4,
+    "rotation": 0
+   },
+   "tProbe": 360.09999999962747,
+   "tRun": 3062.7000000001863,
+   "stages": [
+    "bar-back",
+    "frames",
+    "compute",
+    "calib",
+    "segment",
+    "biomech",
+    "analysis",
+    "report"
+   ],
+   "n": 120,
+   "lost": 0,
+   "trackBias": [
+    0.06145209172911687,
+    0.5105441996832819,
+    0.1765146154005293,
+    0.4307491110857479
+   ],
+   "trackErr": {
+    "mae": 0.5795048529901846,
+    "max": 1.2255208195287493,
+    "p95": 1.0549789175102733
+   },
+   "vy": {
+    "mae": 0.023847570325605697,
+    "bias": 0.00021346015090866255,
+    "rmse": 0.057714537451807456
+   },
+   "h": {
+    "mae": 0.001520068445724538
+   },
+   "scores": [
+    1,
+    1,
+    1,
+    0.993,
+    0.995,
+    0.996,
+    0.997,
+    0.998,
+    0.998,
+    0.999,
+    0.999,
+    0.999
+   ],
+   "st": [
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured"
+   ],
+   "bxs": [
+    360.49886744215803,
+    360.50006502048575,
+    360.4992625761561,
+    360.4621098769475,
+    360.46800919866484,
+    360.4739924914908,
+    360.4782615402975,
+    360.4822416453413,
+    360.48462094399906,
+    360.4869174202058,
+    360.4907664533274,
+    360.4943248787199
+   ],
+   "cm": "webcodecs",
+   "ce": null,
+   "reps": 1,
+   "kind": "floor",
+   "events": {
+    "liftoff": 0.6,
+    "setup": 0,
+    "peakH": 1.5,
+    "peakV": 1.2666666666666666,
+    "kneePass": 1.0666666666666667,
+    "transitionEnd": 1.0666666666666667,
+    "catch": 1.6666666666666667,
+    "stab": 1.6666666666666667,
+    "recoveryEnd": 2.966666666666667
+   },
+   "mqs": null,
+   "coverage": 0.31,
+   "dqs": 93,
+   "unit": "m",
+   "warnings": [
+    "Pose non analys\u00e9e (moteur indisponible ou d\u00e9sactiv\u00e9)."
+   ],
+   "cmp": {
+    "bar_vy_max": {
+     "est": 2.0490272698087555,
+     "truth": 2.231241,
+     "err": -0.18221373019124432,
+     "conf": "medium"
+    },
+    "bar_h_max": {
+     "est": 0.8829416132496006,
+     "truth": 0.8948550000000001,
+     "err": -0.011913386750399435,
+     "conf": "high"
+    },
+    "bar_drop": {
+     "est": 0.08847831265030326,
+     "truth": 0.09985500000000003,
+     "err": -0.011376687349696768,
+     "conf": "high"
+    },
+    "bar_x_first": {
+     "est": -0.02983632611072151,
+     "truth": -0.03,
+     "err": 0.00016367388927848725,
+     "conf": "medium"
+    },
+    "bar_x_range": {
+     "est": 0.06029594174786834,
+     "truth": 0.059958000000000004,
+     "err": 0.00033794174786833803,
+     "conf": "high"
+    }
+   },
+   "review": true,
+   "reportErrs": null,
+   "summary": "Snatch \u00e0 60 kg (88 % du PR de r\u00e9f\u00e9rence, approximatif), r\u00e9p\u00e9tition 1/1 : Motion Quality Score non calcul\u00e9 (couverture 31 %), qualit\u00e9 des donn\u00e9es 93/100. Points forts mesur\u00e9s : D\u00e9placement horizontal au 1er tirage : -3 cm ; Baisse de vitesse pendant la transition : 0 %. Facteur limitant principal : Projection horizontale de la barre vers l'avant au second tirage : 5 cm. Priorit\u00e9 : \u00ab Pousse le sol, reste vertical \u00bb. Conclusions prudentes : la qualit\u00e9 ou la couverture des donn\u00e9es est limit\u00e9e (voir \u00ab Donn\u00e9es manquantes \u00bb).",
+   "triggered": [
+    "SN-FWD"
+   ],
+   "cls": null,
+   "variant": "fps30",
+   "label": "30 i/s",
+   "opts": {},
+   "pageErrors": []
+  },
+  {
+   "meta": {
+    "fps": 120.00000000000043,
+    "fpsSource": "Conteneur (table des timestamps)",
+    "frames": 480,
+    "codec": "avc1",
+    "w": 720,
+    "h": 1280,
+    "duration": 4,
+    "rotation": 0
+   },
+   "tProbe": 176.19999999925494,
+   "tRun": 4732.5999999996275,
+   "stages": [
+    "bar-back",
+    "frames",
+    "compute",
+    "calib",
+    "segment",
+    "biomech",
+    "analysis",
+    "report"
+   ],
+   "n": 240,
+   "lost": 0,
+   "trackBias": [
+    0.08591005990636091,
+    0.537615411195937,
+    0.18207231049098324,
+    0.5709714233108274
+   ],
+   "trackErr": {
+    "mae": 0.6616377542350905,
+    "max": 1.7499756762792589,
+    "p95": 1.4659570685593926
+   },
+   "vy": {
+    "mae": 0.011628316345988269,
+    "bias": -0.0005966763311264122,
+    "rmse": 0.021728011905445065
+   },
+   "h": {
+    "mae": 0.001677975488241085
+   },
+   "scores": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0.994,
+    0.995,
+    0.997,
+    0.998,
+    0.998,
+    0.999
+   ],
+   "st": [
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured"
+   ],
+   "bxs": [
+    360.5020294554572,
+    360.5020834186503,
+    360.5002468101319,
+    360.50096518684427,
+    360.501049845762,
+    360.5004885441572,
+    360.45943312132476,
+    360.46417676359425,
+    360.4714004723196,
+    360.4743921050022,
+    360.4813046017906,
+    360.48745506884944
+   ],
+   "cm": "webcodecs",
+   "ce": null,
+   "reps": 1,
+   "kind": "floor",
+   "events": {
+    "liftoff": 0.6,
+    "setup": 0,
+    "peakH": 1.4833333333333334,
+    "peakV": 1.25,
+    "kneePass": 1.0666666666666667,
+    "transitionEnd": 1.0666666666666667,
+    "catch": 1.65,
+    "stab": 1.65,
+    "recoveryEnd": 2.95
+   },
+   "mqs": null,
+   "coverage": 0.31,
+   "dqs": 97,
+   "unit": "m",
+   "warnings": [
+    "Pose non analys\u00e9e (moteur indisponible ou d\u00e9sactiv\u00e9)."
+   ],
+   "cmp": {
+    "bar_vy_max": {
+     "est": 2.1949938142249814,
+     "truth": 2.257566,
+     "err": -0.06257218577501877,
+     "conf": "high"
+    },
+    "bar_h_max": {
+     "est": 0.8920380108914616,
+     "truth": 0.8948550000000001,
+     "err": -0.002816989108538448,
+     "conf": "high"
+    },
+    "bar_drop": {
+     "est": 0.09700298039982536,
+     "truth": 0.09985500000000003,
+     "err": -0.002852019600174671,
+     "conf": "high"
+    },
+    "bar_x_first": {
+     "est": -0.029523157502498787,
+     "truth": -0.03,
+     "err": 0.000476842497501212,
+     "conf": "medium"
+    },
+    "bar_x_range": {
+     "est": 0.061158264469377444,
+     "truth": 0.059958000000000004,
+     "err": 0.0012002644693774392,
+     "conf": "high"
+    }
+   },
+   "review": true,
+   "reportErrs": null,
+   "summary": "Snatch \u00e0 60 kg (88 % du PR de r\u00e9f\u00e9rence, approximatif), r\u00e9p\u00e9tition 1/1 : Motion Quality Score non calcul\u00e9 (couverture 31 %), qualit\u00e9 des donn\u00e9es 97/100. Points forts mesur\u00e9s : D\u00e9placement horizontal au 1er tirage : -3 cm ; Baisse de vitesse pendant la transition : 0 %. Facteur limitant principal : Projection horizontale de la barre vers l'avant au second tirage : 6 cm. Priorit\u00e9 : \u00ab Pousse le sol, reste vertical \u00bb.",
+   "triggered": [
+    "SN-FWD"
+   ],
+   "cls": null,
+   "variant": "fps120",
+   "label": "120 i/s (ralenti natif)",
+   "opts": {},
+   "pageErrors": []
+  },
+  {
+   "meta": {
+    "fps": 60.00000000000021,
+    "fpsSource": "Conteneur (table des timestamps)",
+    "frames": 240,
+    "codec": "avc1",
+    "w": 720,
+    "h": 1280,
+    "duration": 4,
+    "rotation": 0
+   },
+   "tProbe": 336.20000000018626,
+   "tRun": 6464.4000000003725,
+   "stages": [
+    "bar-back",
+    "frames",
+    "compute",
+    "calib",
+    "segment",
+    "biomech",
+    "analysis",
+    "report"
+   ],
+   "n": 240,
+   "lost": 0,
+   "trackBias": [
+    -0.008109690506519485,
+    0.7207354825601812,
+    0.15589964734060285,
+    0.6847248099277573
+   ],
+   "trackErr": {
+    "mae": 0.8001624967563478,
+    "max": 2.122318406988813,
+    "p95": 1.9122891827984247
+   },
+   "vy": {
+    "mae": 0.013107121347307831,
+    "bias": -0.0007458997932630035,
+    "rmse": 0.022605927550028566
+   },
+   "h": {
+    "mae": 0.0021220921735830363
+   },
+   "scores": [
+    0.998,
+    0.999,
+    0.998,
+    0.998,
+    0.998,
+    0.998,
+    0.991,
+    0.99,
+    0.992,
+    0.993,
+    0.993,
+    0.994
+   ],
+   "st": [
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured"
+   ],
+   "bxs": [
+    360.5112228446238,
+    360.4951062227872,
+    360.50368482824973,
+    360.50565808244266,
+    360.50405149101954,
+    360.507526833394,
+    360.4554639914292,
+    360.4771884362339,
+    360.4638796986316,
+    360.47479644567784,
+    360.46646846339985,
+    360.47978391978904
+   ],
+   "cm": "webcodecs",
+   "ce": null,
+   "reps": 1,
+   "kind": "floor",
+   "events": {
+    "liftoff": 0.6,
+    "setup": 0,
+    "peakH": 1.4833333333333334,
+    "peakV": 1.25,
+    "kneePass": 0.85,
+    "transitionEnd": 1.05,
+    "catch": 1.65,
+    "stab": 1.65,
+    "recoveryEnd": 2.966666666666667
+   },
+   "mqs": null,
+   "coverage": 0.31,
+   "dqs": 97,
+   "unit": "m",
+   "warnings": [
+    "Pose non analys\u00e9e (moteur indisponible ou d\u00e9sactiv\u00e9)."
+   ],
+   "cmp": {
+    "bar_vy_max": {
+     "est": 2.2017905823504726,
+     "truth": 2.257566,
+     "err": -0.05577541764952754,
+     "conf": "high"
+    },
+    "bar_h_max": {
+     "est": 0.8920104638895339,
+     "truth": 0.8948550000000001,
+     "err": -0.0028445361104662004,
+     "conf": "high"
+    },
+    "bar_drop": {
+     "est": 0.09740284128230892,
+     "truth": 0.09985500000000003,
+     "err": -0.002452158717691111,
+     "conf": "high"
+    },
+    "bar_x_first": {
+     "est": -0.013800461877752301,
+     "truth": -0.03,
+     "err": 0.016199538122247698,
+     "conf": "medium"
+    },
+    "bar_x_range": {
+     "est": 0.060925707962355746,
+     "truth": 0.059958000000000004,
+     "err": 0.0009677079623557419,
+     "conf": "high"
+    }
+   },
+   "review": true,
+   "reportErrs": null,
+   "summary": "Snatch \u00e0 60 kg (88 % du PR de r\u00e9f\u00e9rence, approximatif), r\u00e9p\u00e9tition 1/1 : Motion Quality Score non calcul\u00e9 (couverture 31 %), qualit\u00e9 des donn\u00e9es 97/100. Points forts mesur\u00e9s : D\u00e9placement horizontal au 1er tirage : -1 cm ; Baisse de vitesse pendant la transition : 10 %. Facteur limitant principal : Projection horizontale de la barre vers l'avant au second tirage : 6 cm. Priorit\u00e9 : \u00ab Pousse le sol, reste vertical \u00bb.",
+   "triggered": [
+    "SN-FWD"
+   ],
+   "cls": null,
+   "variant": "noisy",
+   "label": "bruit 14 + flou de mouvement",
+   "opts": {},
+   "pageErrors": []
+  },
+  {
+   "meta": {
+    "fps": 60.00000000000021,
+    "fpsSource": "Conteneur (table des timestamps)",
+    "frames": 240,
+    "codec": "avc1",
+    "w": 720,
+    "h": 1280,
+    "duration": 4,
+    "rotation": 0
+   },
+   "tProbe": 212.1000000005588,
+   "tRun": 4358.799999999814,
+   "stages": [
+    "bar-back",
+    "frames",
+    "compute",
+    "calib",
+    "segment",
+    "biomech",
+    "analysis",
+    "report"
+   ],
+   "n": 240,
+   "lost": 0,
+   "trackBias": [
+    0.41981708187440653,
+    -0.030052280633489185,
+    0.3439242631896645,
+    0.4086187865534205
+   ],
+   "trackErr": {
+    "mae": 0.6069838503204551,
+    "max": 1.4765483476813215,
+    "p95": 1.1248120969274633
+   },
+   "vy": {
+    "mae": 0.02970233783811808,
+    "bias": -0.001715406553876864,
+    "rmse": 0.03945380011403706
+   },
+   "h": {
+    "mae": 0.007890931978916752
+   },
+   "scores": [
+    0.985,
+    0.964,
+    0.981,
+    0.987,
+    0.979,
+    0.984,
+    0.996,
+    0.974,
+    0.956,
+    0.98,
+    0.936,
+    0.97
+   ],
+   "st": [
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured"
+   ],
+   "bxs": [
+    362.139019125475,
+    357.9894095717437,
+    361.9942948956225,
+    358.7035500765194,
+    359.66911307065726,
+    362.75180602296837,
+    358.79997921221945,
+    359.7831440738387,
+    360.93909000652513,
+    361.39674697148195,
+    360.5394796916903,
+    362.02144434013775
+   ],
+   "cm": "webcodecs",
+   "ce": null,
+   "reps": 1,
+   "kind": "floor",
+   "events": {
+    "liftoff": 0.6166666666666667,
+    "setup": 0,
+    "peakH": 1.4833333333333334,
+    "peakV": 1.25,
+    "kneePass": 0.8333333333333334,
+    "transitionEnd": 1.0833333333333333,
+    "catch": 1.65,
+    "stab": 1.65,
+    "recoveryEnd": 2.95
+   },
+   "mqs": null,
+   "coverage": 0.31,
+   "dqs": 94,
+   "unit": "m",
+   "warnings": [
+    "Pose non analys\u00e9e (moteur indisponible ou d\u00e9sactiv\u00e9)."
+   ],
+   "cmp": {
+    "bar_vy_max": {
+     "est": 2.2658259543828403,
+     "truth": 2.257566,
+     "err": 0.008259954382840107,
+     "conf": "high"
+    },
+    "bar_h_max": {
+     "est": 0.8925241546677933,
+     "truth": 0.8948550000000001,
+     "err": -0.0023308453322067324,
+     "conf": "high"
+    },
+    "bar_drop": {
+     "est": 0.09471311938143834,
+     "truth": 0.09985500000000003,
+     "err": -0.005141880618561689,
+     "conf": "high"
+    },
+    "bar_x_first": {
+     "est": -0.01292636817494075,
+     "truth": -0.03,
+     "err": 0.01707363182505925,
+     "conf": "medium"
+    },
+    "bar_x_range": {
+     "est": 0.06209488565344734,
+     "truth": 0.059958000000000004,
+     "err": 0.002136885653447336,
+     "conf": "high"
+    }
+   },
+   "review": true,
+   "reportErrs": null,
+   "summary": "Snatch \u00e0 60 kg (88 % du PR de r\u00e9f\u00e9rence, approximatif), r\u00e9p\u00e9tition 1/1 : Motion Quality Score non calcul\u00e9 (couverture 31 %), qualit\u00e9 des donn\u00e9es 94/100. Points forts mesur\u00e9s : D\u00e9placement horizontal au 1er tirage : -1 cm ; Baisse de vitesse pendant la transition : 11 %. Facteur limitant principal : Projection horizontale de la barre vers l'avant au second tirage : 6 cm. Priorit\u00e9 : \u00ab Pousse le sol, reste vertical \u00bb.",
+   "triggered": [
+    "SN-FWD"
+   ],
+   "cls": null,
+   "variant": "shake",
+   "label": "cam\u00e9ra tenue \u00e0 la main (\u00b11,5 px) + compensation",
+   "opts": {
+    "camComp": true
+   },
+   "pageErrors": []
+  },
+  {
+   "meta": {
+    "fps": 60.00000000000021,
+    "fpsSource": "Conteneur (table des timestamps)",
+    "frames": 240,
+    "codec": "avc1",
+    "w": 1280,
+    "h": 720,
+    "duration": 4,
+    "rotation": 90
+   },
+   "tProbe": 241.19999999925494,
+   "tRun": 6994.799999999814,
+   "stages": [
+    "bar-back",
+    "frames",
+    "compute",
+    "calib",
+    "segment",
+    "biomech",
+    "analysis",
+    "report"
+   ],
+   "n": 240,
+   "lost": 0,
+   "trackBias": [
+    0.004271489120399489,
+    0.6460537694544101,
+    0.1568992705871387,
+    0.5236244627352131
+   ],
+   "trackErr": {
+    "mae": 0.7025281520377388,
+    "max": 1.7269174258394928,
+    "p95": 1.4581826654479628
+   },
+   "vy": {
+    "mae": 0.0116816122272555,
+    "bias": -0.0007161888984460289,
+    "rmse": 0.021088842866135868
+   },
+   "h": {
+    "mae": 0.0018798630795004985
+   },
+   "scores": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0.994,
+    0.995,
+    0.997,
+    0.998,
+    0.998,
+    0.999
+   ],
+   "st": [
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured"
+   ],
+   "bxs": [
+    360.5017577077543,
+    360.4994581286627,
+    360.500949863765,
+    360.5004039572717,
+    360.5014523611331,
+    360.500204736146,
+    360.50424404666853,
+    360.5045498349768,
+    360.50419903629245,
+    360.5037863226351,
+    360.50306850387,
+    360.50289606505333
+   ],
+   "cm": "webcodecs",
+   "ce": null,
+   "reps": 1,
+   "kind": "floor",
+   "events": {
+    "liftoff": 0.6,
+    "setup": 0,
+    "peakH": 1.4833333333333334,
+    "peakV": 1.25,
+    "kneePass": 1.0833333333333333,
+    "transitionEnd": 1.0833333333333333,
+    "catch": 1.65,
+    "stab": 1.65,
+    "recoveryEnd": 2.95
+   },
+   "mqs": null,
+   "coverage": 0.31,
+   "dqs": 97,
+   "unit": "m",
+   "warnings": [
+    "Pose non analys\u00e9e (moteur indisponible ou d\u00e9sactiv\u00e9)."
+   ],
+   "cmp": {
+    "bar_vy_max": {
+     "est": 2.187476406270624,
+     "truth": 2.257566,
+     "err": -0.07008959372937618,
+     "conf": "high"
+    },
+    "bar_h_max": {
+     "est": 0.8909336666752858,
+     "truth": 0.8948550000000001,
+     "err": -0.003921333324714227,
+     "conf": "high"
+    },
+    "bar_drop": {
+     "est": 0.09610366217922262,
+     "truth": 0.09985500000000003,
+     "err": -0.0037513378207774117,
+     "conf": "high"
+    },
+    "bar_x_first": {
+     "est": -0.030475241213890447,
+     "truth": -0.03,
+     "err": -0.00047524121389044827,
+     "conf": "medium"
+    },
+    "bar_x_range": {
+     "est": 0.06115751526538982,
+     "truth": 0.059958000000000004,
+     "err": 0.0011995152653898125,
+     "conf": "high"
+    }
+   },
+   "review": true,
+   "reportErrs": null,
+   "summary": "Snatch \u00e0 60 kg (88 % du PR de r\u00e9f\u00e9rence, approximatif), r\u00e9p\u00e9tition 1/1 : Motion Quality Score non calcul\u00e9 (couverture 31 %), qualit\u00e9 des donn\u00e9es 97/100. Points forts mesur\u00e9s : D\u00e9placement horizontal au 1er tirage : -3 cm ; Baisse de vitesse pendant la transition : 0 %. Facteur limitant principal : Projection horizontale de la barre vers l'avant au second tirage : 6 cm. Priorit\u00e9 : \u00ab Pousse le sol, reste vertical \u00bb.",
+   "triggered": [
+    "SN-FWD"
+   ],
+   "cls": null,
+   "variant": "rot90",
+   "label": "fichier pivot\u00e9 90\u00b0 (type iPhone portrait)",
+   "opts": {},
+   "pageErrors": []
+  },
+  {
+   "meta": {
+    "fps": 60.00000000000021,
+    "fpsSource": "Conteneur (table des timestamps)",
+    "frames": 240,
+    "codec": "avc1",
+    "w": 720,
+    "h": 1280,
+    "duration": 4,
+    "rotation": 0
+   },
+   "tProbe": 488.3999999994412,
+   "tRun": 97340.29999999981,
+   "stages": [
+    "bar-back",
+    "frames",
+    "compute",
+    "calib",
+    "segment",
+    "biomech",
+    "analysis",
+    "report"
+   ],
+   "n": 240,
+   "lost": 0,
+   "trackBias": [
+    0.03665857762877778,
+    0.5467297376167115,
+    0.20475309693597887,
+    0.8720110924763651
+   ],
+   "trackErr": {
+    "mae": 0.7663418357751609,
+    "max": 6.699753068081551,
+    "p95": 1.5288200754738266
+   },
+   "vy": {
+    "mae": 0.015033829859234314,
+    "bias": -0.0007342681816480842,
+    "rmse": 0.03495434954028244
+   },
+   "h": {
+    "mae": 0.0020140221069456987
+   },
+   "scores": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0.993,
+    1,
+    0.995,
+    0.996,
+    0.997,
+    0.998
+   ],
+   "st": [
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured"
+   ],
+   "bxs": [
+    360.4972574454865,
+    360.4981566050737,
+    360.4988277978996,
+    360.498682694398,
+    360.4991865697974,
+    360.49925278643036,
+    360.46414886590384,
+    360.5012056752784,
+    360.4693762298349,
+    360.4735718619582,
+    360.4786871257954,
+    360.482289285268
+   ],
+   "cm": "playback-rvfc",
+   "ce": null,
+   "reps": 1,
+   "kind": "floor",
+   "events": {
+    "liftoff": 0.6,
+    "setup": 0,
+    "peakH": 1.4833333333333334,
+    "peakV": 1.25,
+    "kneePass": 0.9833333333333333,
+    "transitionEnd": 0.9833333333333333,
+    "catch": 1.6333333333333333,
+    "stab": 1.6333333333333333,
+    "recoveryEnd": 2.95
+   },
+   "mqs": null,
+   "coverage": 0.31,
+   "dqs": 97,
+   "unit": "m",
+   "warnings": [
+    "Pose non analys\u00e9e (moteur indisponible ou d\u00e9sactiv\u00e9)."
+   ],
+   "cmp": {
+    "bar_vy_max": {
+     "est": 2.199275036300369,
+     "truth": 2.257566,
+     "err": -0.05829096369963116,
+     "conf": "high"
+    },
+    "bar_h_max": {
+     "est": 0.8920510957632808,
+     "truth": 0.8948550000000001,
+     "err": -0.002803904236719279,
+     "conf": "high"
+    },
+    "bar_drop": {
+     "est": 0.09737590344724634,
+     "truth": 0.09985500000000003,
+     "err": -0.00247909655275369,
+     "conf": "high"
+    },
+    "bar_x_first": {
+     "est": -0.025806465968450598,
+     "truth": -0.03,
+     "err": 0.004193534031549401,
+     "conf": "medium"
+    },
+    "bar_x_range": {
+     "est": 0.060997360596777295,
+     "truth": 0.059958000000000004,
+     "err": 0.0010393605967772904,
+     "conf": "high"
+    }
+   },
+   "review": true,
+   "reportErrs": null,
+   "summary": "Snatch \u00e0 60 kg (88 % du PR de r\u00e9f\u00e9rence, approximatif), r\u00e9p\u00e9tition 1/1 : Motion Quality Score non calcul\u00e9 (couverture 31 %), qualit\u00e9 des donn\u00e9es 97/100. Points forts mesur\u00e9s : D\u00e9placement horizontal au 1er tirage : -3 cm ; Baisse de vitesse pendant la transition : 0 %. Facteur limitant principal : Projection horizontale de la barre vers l'avant au second tirage : 5 cm. Priorit\u00e9 : \u00ab Pousse le sol, reste vertical \u00bb.",
+   "triggered": [
+    "SN-FWD"
+   ],
+   "cls": null,
+   "variant": "base60",
+   "label": "lecture + requestVideoFrameCallback (repli)",
+   "opts": {
+    "forceCapture": "playback"
+   },
+   "pageErrors": []
+  },
+  {
+   "meta": {
+    "fps": 60.00000000000021,
+    "fpsSource": "Conteneur (table des timestamps)",
+    "frames": 240,
+    "codec": "avc1",
+    "w": 720,
+    "h": 1280,
+    "duration": 4,
+    "rotation": 0
+   },
+   "tProbe": 447.79999999981374,
+   "tRun": 118644.29999999981,
+   "stages": [
+    "bar-back",
+    "frames",
+    "compute",
+    "calib",
+    "segment",
+    "biomech",
+    "analysis",
+    "report"
+   ],
+   "n": 240,
+   "lost": 0,
+   "trackBias": [
+    0.01716989425857444,
+    0.6826980115741758,
+    0.17222399521897905,
+    0.6685127093977695
+   ],
+   "trackErr": {
+    "mae": 0.7767889408696345,
+    "max": 1.6305767279426457,
+    "p95": 1.5007667100395896
+   },
+   "vy": {
+    "mae": 0.010310337466903923,
+    "bias": -0.0009732792888593617,
+    "rmse": 0.02128769044061965
+   },
+   "h": {
+    "mae": 0.0020296793850614844
+   },
+   "scores": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "st": [
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured"
+   ],
+   "bxs": [
+    360.4972574454865,
+    360.4981566050737,
+    360.4988277978996,
+    360.498682694398,
+    360.4991865697974,
+    360.49925278643036,
+    360.4999986186239,
+    360.5012056752784,
+    360.50135152087654,
+    360.50093943689814,
+    360.5013302500045,
+    360.5004009450976
+   ],
+   "cm": "seek",
+   "ce": null,
+   "reps": 1,
+   "kind": "floor",
+   "events": {
+    "liftoff": 0.6,
+    "setup": 0,
+    "peakH": 1.4833333333333334,
+    "peakV": 1.25,
+    "kneePass": 1.0833333333333333,
+    "transitionEnd": 1.0833333333333333,
+    "catch": 1.65,
+    "stab": 1.65,
+    "recoveryEnd": 2.95
+   },
+   "mqs": null,
+   "coverage": 0.31,
+   "dqs": 97,
+   "unit": "m",
+   "warnings": [
+    "Pose non analys\u00e9e (moteur indisponible ou d\u00e9sactiv\u00e9)."
+   ],
+   "cmp": {
+    "bar_vy_max": {
+     "est": 2.1979946265882377,
+     "truth": 2.257566,
+     "err": -0.05957137341176244,
+     "conf": "high"
+    },
+    "bar_h_max": {
+     "est": 0.8913290696257972,
+     "truth": 0.8948550000000001,
+     "err": -0.0035259303742029013,
+     "conf": "high"
+    },
+    "bar_drop": {
+     "est": 0.09662419793578247,
+     "truth": 0.09985500000000003,
+     "err": -0.0032308020642175528,
+     "conf": "high"
+    },
+    "bar_x_first": {
+     "est": -0.03049014881411427,
+     "truth": -0.03,
+     "err": -0.0004901488141142718,
+     "conf": "medium"
+    },
+    "bar_x_range": {
+     "est": 0.06085398643367812,
+     "truth": 0.059958000000000004,
+     "err": 0.0008959864336781156,
+     "conf": "high"
+    }
+   },
+   "review": true,
+   "reportErrs": null,
+   "summary": "Snatch \u00e0 60 kg (88 % du PR de r\u00e9f\u00e9rence, approximatif), r\u00e9p\u00e9tition 1/1 : Motion Quality Score non calcul\u00e9 (couverture 31 %), qualit\u00e9 des donn\u00e9es 97/100. Points forts mesur\u00e9s : D\u00e9placement horizontal au 1er tirage : -3 cm ; Baisse de vitesse pendant la transition : 0 %. Facteur limitant principal : Projection horizontale de la barre vers l'avant au second tirage : 6 cm. Priorit\u00e9 : \u00ab Pousse le sol, reste vertical \u00bb.",
+   "triggered": [
+    "SN-FWD"
+   ],
+   "cls": null,
+   "variant": "base60",
+   "label": "recherche image par image (repli)",
+   "opts": {
+    "forceCapture": "seek"
+   },
+   "pageErrors": []
+  },
+  {
+   "meta": {
+    "fps": 60.00000000000021,
+    "fpsSource": "Conteneur (table des timestamps)",
+    "frames": 240,
+    "codec": "avc1",
+    "w": 720,
+    "h": 1280,
+    "duration": 4,
+    "rotation": 0
+   },
+   "tProbe": 452,
+   "tRun": 4760.200000000186,
+   "stages": [
+    "bar-back",
+    "frames",
+    "compute",
+    "calib",
+    "segment",
+    "biomech",
+    "analysis",
+    "report"
+   ],
+   "n": 240,
+   "lost": 0,
+   "trackBias": [
+    0.08125925634390044,
+    0.8165753717764151,
+    0.21521744105651913,
+    0.9947672668685733
+   ],
+   "trackErr": {
+    "mae": 0.9266213769441667,
+    "max": 2.529648444574501,
+    "p95": 2.5265599602784246
+   },
+   "vy": {
+    "mae": 0.02566639228955099,
+    "bias": -0.018212603874896444,
+    "rmse": 0.042761968142333816
+   },
+   "h": {
+    "mae": 0.040463955467670364
+   },
+   "scores": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0.994,
+    0.996,
+    0.997,
+    0.998,
+    0.998,
+    0.999
+   ],
+   "st": [
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured"
+   ],
+   "bxs": [
+    360.4965155586301,
+    360.4964980823974,
+    360.4984860610541,
+    360.4986408664985,
+    360.49803455516343,
+    360.4993624675647,
+    360.54373887883816,
+    360.53633750618746,
+    360.5321180432258,
+    360.5256048843113,
+    360.5229508720906,
+    360.5184699668089
+   ],
+   "cm": "webcodecs",
+   "ce": null,
+   "reps": 1,
+   "kind": "floor",
+   "events": {
+    "liftoff": 0.6,
+    "setup": 0,
+    "peakH": 1.4833333333333334,
+    "peakV": 1.25,
+    "kneePass": 0.9833333333333333,
+    "transitionEnd": 1.0666666666666667,
+    "catch": 1.65,
+    "stab": 1.65,
+    "recoveryEnd": 2.95
+   },
+   "mqs": null,
+   "coverage": 0.31,
+   "dqs": 97,
+   "unit": "m",
+   "warnings": [
+    "Pose non analys\u00e9e (moteur indisponible ou d\u00e9sactiv\u00e9)."
+   ],
+   "cmp": {
+    "bar_vy_max": {
+     "est": 2.1109607227865963,
+     "truth": 2.257566,
+     "err": -0.14660527721340388,
+     "conf": "high"
+    },
+    "bar_h_max": {
+     "est": 0.8499270762614446,
+     "truth": 0.8948550000000001,
+     "err": -0.044927923738555475,
+     "conf": "high"
+    },
+    "bar_drop": {
+     "est": 0.09320212936602035,
+     "truth": 0.09985500000000003,
+     "err": -0.0066528706339796795,
+     "conf": "high"
+    },
+    "bar_x_first": {
+     "est": -0.024604626530704943,
+     "truth": -0.03,
+     "err": 0.005395373469295056,
+     "conf": "medium"
+    },
+    "bar_x_range": {
+     "est": 0.05700540438404533,
+     "truth": 0.059958000000000004,
+     "err": -0.0029525956159546715,
+     "conf": "high"
+    }
+   },
+   "review": true,
+   "reportErrs": null,
+   "summary": "Snatch \u00e0 60 kg (88 % du PR de r\u00e9f\u00e9rence, approximatif), r\u00e9p\u00e9tition 1/1 : Motion Quality Score non calcul\u00e9 (couverture 31 %), qualit\u00e9 des donn\u00e9es 97/100. Points forts mesur\u00e9s : D\u00e9placement horizontal au 1er tirage : -2 cm ; Baisse de vitesse pendant la transition : 15 %. Facteur limitant principal : Projection horizontale de la barre vers l'avant au second tirage : 5 cm. Priorit\u00e9 : \u00ab Pousse le sol, reste vertical \u00bb.",
+   "triggered": [
+    "SN-FWD"
+   ],
+   "cls": null,
+   "variant": "base60",
+   "label": "sensibilit\u00e9 : rayon du disque surestim\u00e9 de 5 %",
+   "opts": {
+    "rScale": 1.05
+   },
+   "pageErrors": []
+  }
+ ]
+}

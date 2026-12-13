@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="bp-vendor" content="../vendor/mediapipe/pose/"></head><body>
+<!-- BARPATH validation harness: runs the real analysis pipeline on synthetic ground-truth videos (tools/synth_video.py). Used by tools/validate.py. -->
+<script src="../js/core.js"></script><script src="../js/data.js"></script><script src="../js/calc.js"></script><script src="../js/charts.js"></script><script src="../js/ui.js"></script>
+<script src="../js/motion/signal.js"></script><script src="../js/motion/mp4meta.js"></script><script src="../js/motion/videoio.js"></script><script src="../js/motion/bartrack_core.js"></script><script src="../js/motion/pose.js"></script><script src="../js/motion/biomech.js"></script><script src="../js/motion/scoring.js"></script><script src="../js/motion/knowledge.js"></script><script src="../js/motion/learning.js"></script><script src="../js/motion/coach.js"></script><script src="../js/motion/analysis.js"></script>
+<script>
+window.runTest = async function (name, opts = {}) {
+  BP.S = createInitialState(); await (async () => { try { await idbOpen(); BP.storage.mode = 'idb'; } catch (e) {} })();
+  CAPS.detect && await CAPS.detect();
+  const truth = await (await fetch('out/' + name + '_truth.json')).json(); const sm = truth.summary;
+  const blob = await (await fetch('out/' + name + '.mp4')).blob(); const file = new File([blob], name + '.mp4', { type: 'video/mp4', lastModified: Date.now() });
+  const t0 = performance.now(); const meta = await MA.probeFile(file); const tProbe = performance.now() - t0;
+  const v = await MA.saveVideo(file, meta, { movement: 'snatch', load: 60, realDate: '2026-12-10', realDatePrecision: 'day', camera: 'side', result: 'success' });
+  const A = MA.create(v, { mode: opts.mode || 'quick' }); A.usePose = !!opts.pose; if (opts.forceCapture) A.forceCapture = opts.forceCapture;
+  Object.assign(A.calib, { method: 'disc', discX: truth.frames[Math.round(0.1 * sm.fps)].x_px + 0.5 + (opts.offX || 0), discY: truth.frames[Math.round(0.1 * sm.fps)].y_px + 0.5 + (opts.offY || 0), discPx: sm.disc_radius_px * (opts.rScale || 1), discDiameterM: 0.45, facing: sm.facing, startT: 0.1, camComp: !!opts.camComp }); MA.applyCalib(A.calib);
+  MA.save(A); const stages = []; const t1 = performance.now();
+  window.PROG = []; await MA.run(A, { onProgress: p => { window.PROG.push([Math.round(performance.now()), p.stage, p.p, p.extra && p.extra.k, p.extra && p.extra.method]); if (!stages.includes(p.stage)) stages.push(p.stage); } });
+  const tRun = performance.now() - t1; const raw = await MA.loadRaw(A.id);
+  // per-frame tracking error vs truth (px)
+  const errs = [], ebx = [], eby = []; raw.idx.forEach((fi, k) => { const g = truth.frames[fi]; if (!g || raw.bar.x[k] == null) return; ebx.push(raw.bar.x[k] - g.x_px - 0.5); eby.push(raw.bar.y[k] - g.y_px - 0.5); errs.push(Math.hypot(raw.bar.x[k] - g.x_px - 0.5, raw.bar.y[k] - g.y_px - 0.5)); });
+  const S = BIO.series(A, raw); const vyErr = [], hErr = []; const h0 = S.h.find(x => x != null) - truth.frames[raw.idx[0]].h_m;
+  raw.idx.forEach((fi, k) => { const g = truth.frames[fi]; if (S.vy[k] != null) vyErr.push(S.vy[k] - g.vy); if (S.h[k] != null) hErr.push(S.h[k] - h0 - g.h_m); });
+  const rep = A.result.reps[0] || { metrics: {} }; const cmp = {}; for (const [k, tv] of Object.entries(sm.truth)) if (rep.metrics[k]) cmp[k] = { est: rep.metrics[k].v, truth: tv, err: rep.metrics[k].v - tv, conf: rep.metrics[k].conf };
+  return { meta: { fps: meta.fps, fpsSource: meta.fpsSource, frames: meta.frameTimes && meta.frameTimes.length, codec: meta.codec, w: meta.width, h: meta.height, duration: meta.duration, rotation: meta.rotation }, tProbe, tRun, stages, n: raw.idx.length, lost: raw.bar.status.filter(s => s === 'lost').length,
+    trackBias: [SIG.mean(ebx), SIG.mean(eby), SIG.sd(ebx), SIG.sd(eby)], trackErr: SIG.errors ? { mae: SIG.mean(errs), max: Math.max(...errs), p95: SIG.quantile(SIG.sorted(errs), .95) } : null, vy: { mae: SIG.mean(vyErr.map(Math.abs)), bias: SIG.mean(vyErr), rmse: Math.sqrt(SIG.mean(vyErr.map(e => e * e))) }, h: { mae: SIG.mean(hErr.map(Math.abs)) },
+    scores: raw.bar.score.slice(0, 12).map(x => x && +x.toFixed(3)), st: raw.bar.status.slice(0, 12), bxs: raw.bar.x.slice(0, 12), cm: A.captureMethod, ce: A.captureError, reps: A.result.reps.length, kind: rep.kind, events: rep.evT, mqs: rep.score && rep.score.mqs, coverage: rep.score && rep.score.coverage, dqs: A.result.dqs, unit: A.result.unit, warnings: A.result.warnings, cmp, review: A.reviewRequired, reportErrs: A.report.validationErrors || null, summary: A.report.summary, triggered: A.report.triggered, cls: A.result.classification };
+};
+window.ready = true;
+</script></body></html>

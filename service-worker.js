@@ -1,13 +1,13 @@
 /* BARPATH service worker — offline cache of the application shell.
    Data (programme, logs, videos, analyses) never goes through the service worker:
    it stays in IndexedDB on the device. */
-const VERSION = '2.0.0';
+const VERSION = '2.1.0';
 const SHELL = 'barpath-shell-' + VERSION;
 const ENGINE = 'barpath-engine-mediapipe-pose-0.5.1675469404';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './css/styles.css', './css/motion.css',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-1024.png', './icons/apple-touch-icon.png', './icons/favicon.svg', './icons/favicon-32.png',
   ...['core', 'data', 'calc', 'charts', 'ui', 'views_main', 'views_plan', 'views_log', 'views_analysis', 'views_more', 'views_settings', 'export', 'main'].map(f => './js/' + f + '.js'),
-  ...['signal', 'mp4meta', 'videoio', 'bartrack_core', 'bartrack.worker', 'pose', 'biomech', 'scoring', 'knowledge', 'learning', 'coach', 'analysis', 'ui_common', 'views_videos', 'views_player', 'views_lab', 'views_intel', 'exports_motion', 'integration'].map(f => './js/motion/' + f + '.js')];
+  ...['signal', 'mp4meta', 'videoio', 'bartrack_core', 'bartrack.worker', 'pose', 'biomech', 'scoring', 'knowledge', 'learning', 'coach', 'analysis', 'ui_common', 'views_videos', 'views_player', 'views_lab', 'views_intel', 'exports_motion', 'integration', 'simple'].map(f => './js/motion/' + f + '.js')];
 self.addEventListener('install', e => { e.waitUntil(caches.open(SHELL).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== SHELL && k !== ENGINE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('message', e => {

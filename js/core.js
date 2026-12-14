@@ -3,7 +3,7 @@
    ================================================================ */
 'use strict';
 const BP = window.BP = {};
-const APP_VERSION = '2.0.0';
+const APP_VERSION = '2.1.0';
 const SCHEMA_VERSION = 2;
 
 /* ---------- DOM helpers ---------- */

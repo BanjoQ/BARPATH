@@ -33,7 +33,8 @@ MV.fmtM = (A, id, v) => { const r = BIO.reg(id); return MI.fmtVal(v, r ? r.unit 
 /* ---------- Prepared analysis (raw + series + pixel paths), cached ---------- */
 MV.prep = async function (A, force = false) {
   if (!force && MV.cache.has(A.id) && MV.cache.get(A.id).at === A.updatedAt) return MV.cache.get(A.id);
-  const raw = await MA.loadRaw(A.id); if (!raw) return null; const out = BIO.compute(A, raw); const S = out.S; const n = raw.t.length;
+  const raw = await MA.loadRaw(A.id).catch(() => null); if (!raw) return null; return MV.prepRaw(A, raw); };
+MV.prepRaw = function (A, raw) { const out = BIO.compute(A, raw); const S = out.S; const n = raw.t.length;
   const bx = [], by = []; for (let i = 0; i < n; i++) { const m = raw.manualBar && raw.manualBar[i]; bx.push(m ? m[0] : raw.bar.x[i]); by.push(m ? m[1] : raw.bar.y[i]); }
   const fx = SIG.fillGaps(raw.t, bx, 0.06), fy = SIG.fillGaps(raw.t, by, 0.06); const hw = SIG.halfWin(SIG.medianDt(raw.t), 0.06, 2, 10);
   const sx = SIG.localPoly(raw.t, fx.y, hw).s, sy = SIG.localPoly(raw.t, fy.y, hw).s;

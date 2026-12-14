@@ -41,12 +41,15 @@ CAPS.recommend = function (meta = {}) {
 const VIO = {};
 VIO.load = function (blob, { muted = true } = {}) {
   return new Promise((res, rej) => {
-    const v = document.createElement('video'); v.muted = muted; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.crossOrigin = 'anonymous';
+    const v = document.createElement('video'); v.muted = muted; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto';
     const url = URL.createObjectURL(blob); v.src = url; v._url = url;
     // keep the element in the document (invisible) so that requestVideoFrameCallback fires after each seek
     v.style.cssText = 'position:fixed;left:0;top:0;width:4px;height:4px;opacity:0.01;pointer-events:none;z-index:-1'; v.setAttribute('aria-hidden', 'true'); (document.body || document.documentElement).appendChild(v);
-    const to = setTimeout(() => rej(new Error(L('Délai de chargement dépassé', 'Load timeout'))), 30000);
-    v.onloadeddata = () => { clearTimeout(to); res(v); };
+    const to = setTimeout(() => rej(new Error(L('La vidéo ne se charge pas (délai dépassé). Format non pris en charge par ce navigateur ?', 'The video does not load (timeout). Format not supported by this browser?'))), 20000);
+    // iOS Safari fires loadedmetadata but not loadeddata for a paused, never-played video: resolve on metadata,
+    // then a muted play/pause makes the first frame decodable (allowed without user gesture for muted inline video)
+    let ok = false; const ready = async () => { if (ok) return; ok = true; clearTimeout(to); if (v.readyState < 2) { try { await v.play(); v.pause(); } catch (e) { } } res(v); };
+    v.onloadeddata = ready; v.onloadedmetadata = () => setTimeout(ready, 400);
     v.onerror = () => { clearTimeout(to); URL.revokeObjectURL(url); const err = v.error; rej(new Error(VIO.formatError(blob, err))); };
   });
 };
@@ -55,6 +58,7 @@ VIO.formatError = function (blob, err) {
   let msg = L('Ce navigateur ne peut pas décoder cette vidéo.', 'This browser cannot decode this video.');
   if (isMov || /hevc|hvc1|hev1/.test(blob._codec || '')) msg += ' ' + L('Les vidéos HEVC (H.265, « Haute efficacité » sur iPhone) ne sont pas lisibles par tous les navigateurs, notamment Chrome sur certains Android. Convertissez en H.264 MP4 (iPhone : Réglages › Appareil photo › Formats › « Le plus compatible » ; ordinateur : HandBrake, préréglage « Fast 1080p30 »).', 'HEVC videos (H.265, iPhone "High Efficiency") are not playable in every browser, notably Chrome on some Android devices. Convert to H.264 MP4 (iPhone: Settings › Camera › Formats › "Most Compatible"; computer: HandBrake, "Fast 1080p30" preset).');
   else msg += ' ' + L('Formats pris en charge selon le navigateur : MP4 / MOV (H.264, HEVC si supporté), WebM (VP8/VP9).', 'Supported formats depend on the browser: MP4 / MOV (H.264, HEVC when supported), WebM (VP8/VP9).');
+  return msg;
 };
 VIO.release = v => { try { v.pause(); if (v._url) URL.revokeObjectURL(v._url); v.removeAttribute("src"); v.load(); v.remove(); } catch (e) { } };
 // Wait until the frame at currentTime is presented; returns presented mediaTime when available
@@ -78,7 +82,7 @@ VIO.measureFps = function (v, seconds = 1.2) {
 };
 VIO.probe = async function (file) {
   const meta = { size: file.size, name: file.name || '', mime: file.type || '', lastModified: file.lastModified ? new Date(file.lastModified).toISOString() : null };
-  const mp = await MP4.parse(file); if (mp.ok || mp.container) Object.assign(meta, { container: mp.container, codec: mp.codec, width: mp.width, height: mp.height, rotation: mp.rotation, fps: mp.fps, vfr: mp.vfr, frameCount: mp.frameCount, frameTimes: mp.frameTimes, creationTime: mp.creationDateApple || mp.creationTimeMvhd || mp.creationTimeMdhd || null, creationSource: mp.creationDateApple ? 'QuickTime creationdate' : mp.creationTimeMvhd ? 'mvhd' : mp.creationTimeMdhd ? 'mdhd' : null, deviceMake: mp.make, deviceModel: mp.model, fpsSource: mp.fps ? L('Conteneur (table des timestamps)', 'Container (timestamp table)') : null });
+  let mp = {}; try { mp = await MP4.parse(file); } catch (e) { mp = {}; } if (mp.ok || mp.container) Object.assign(meta, { container: mp.container, codec: mp.codec, width: mp.width, height: mp.height, rotation: mp.rotation, fps: mp.fps, vfr: mp.vfr, frameCount: mp.frameCount, frameTimes: mp.frameTimes, creationTime: mp.creationDateApple || mp.creationTimeMvhd || mp.creationTimeMdhd || null, creationSource: mp.creationDateApple ? 'QuickTime creationdate' : mp.creationTimeMvhd ? 'mvhd' : mp.creationTimeMdhd ? 'mdhd' : null, deviceMake: mp.make, deviceModel: mp.model, fpsSource: mp.fps ? L('Conteneur (table des timestamps)', 'Container (timestamp table)') : null });
   let v; try { v = await VIO.load(file); } catch (e) { meta.playable = false; meta.error = e.message; return meta; }
   meta.playable = true; meta.duration = v.duration; meta.vw = v.videoWidth; meta.vh = v.videoHeight;
   if (!meta.fps) { const m = await VIO.measureFps(v); if (m) { meta.fps = m.fps; meta.fpsSource = m.note; } else meta.fpsSource = L('Inconnue', 'Unknown'); }

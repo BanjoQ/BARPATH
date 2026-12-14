@@ -34,7 +34,7 @@ MV.settingsMount = function (el) { const M = BP.S.motion.settings;
       ${A ? (() => { const r = A.result.reps[COACH.repMain(A)] || {}; const sc = r.score || {}; return `<div class="row between" style="flex-wrap:wrap;gap:10px"><div><b>${esc(MV.analysisLabel(A))}</b><div class="meta">${esc((A.report && A.report.corrections[0]) ? '« ' + A.report.corrections[0].cue + ' »' : L('Aucune correction prioritaire', 'No priority correction'))}</div></div><div class="row"><span class="chip" style="color:${MV.mqsColor(sc.mqs)}">MQS ${sc.mqs ?? '—'}</span><a class="btn sm" href="#/motion?a=${A.id}">${L('Ouvrir', 'Open')}</a></div></div>`; })() : `<p class="meta">${L('Analysez une vidéo de profil pour obtenir trajectoire, vitesses, angles et rapport de coaching.', 'Analyse a side-view video to get bar path, velocities, angles and a coaching report.')}</p>`}
       <div class="row mt-s" style="flex-wrap:wrap"><button class="btn sm primary" data-gmi="new">${icon('scan')}${L('Analyser une vidéo', 'Analyse a video')}</button><a class="btn sm" href="#/videos">${icon('film')}Video Center</a><a class="btn sm" href="#/intel">${icon('brain')}Athlete Intelligence</a></div></div>`;
     return html + card; };
-  const m0 = V.mount; V.mount = function (el, p) { if (m0) m0.call(this, el, p); const b = $('[data-gmi=new]', el); if (b) b.onclick = () => BP.views.videos.pickAndAnalyse(); };
+  const m0 = V.mount; V.mount = function (el, p) { if (m0) m0.call(this, el, p); const b = $('[data-gmi=new]', el); if (b) b.onclick = () => UI.go('analyse'); };
 })();
 /* ---------- Technical Analysis: video tab now points to Motion Intelligence ---------- */
 (function () { const V = BP.views.technical;

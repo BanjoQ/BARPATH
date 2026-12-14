@@ -8,11 +8,11 @@ const isCoach = () => BP.S.settings.mode !== 'athlete';
 const ROUTES = () => [
   { g: L('Pilotage', 'Command'), items: [['overview', 'home', 'Overview'], ['road', 'target', 'Road to Qualification'], ['periodization', 'layers', 'Periodization', 'coach'], ['planner', 'calendar', 'Training Planner'], ['log', 'play', 'Training Log']] },
   { g: L('Analyse', 'Analysis'), items: [['analytics', 'chart', 'Performance Analytics'], ['technical', 'scan', 'Technical Analysis'], ['physical', 'core', 'Physical Preparation'], ['recovery', 'heart', 'Recovery & Readiness']] },
-  { g: 'Motion Intelligence', items: [['videos', 'film', 'Video Center'], ['motion', 'path', 'Motion Analysis'], ['lab', 'compare', 'Comparison Lab'], ['intel', 'brain', 'Athlete Intelligence']] },
+  { g: L('Vidéo', 'Video'), items: [['analyse', 'scan', L('Analyse vidéo', 'Video analysis')], ['videos', 'film', L('Vidéothèque', 'Video library')], ['motion', 'path', L('Analyse détaillée', 'Detailed analysis')], ['lab', 'compare', L('Comparaison', 'Comparison')], ['intel', 'brain', 'Athlete Intelligence']] },
   { g: L('Compétition & coaching', 'Competition & coaching'), items: [['competition', 'trophy', 'Competition Center'], ['review', 'review', 'Coaching Review', 'coach'], ['export', 'export', 'Export Studio']] },
   { g: L('Ressources', 'Resources'), items: [['library', 'book', 'Exercise Library'], ['profile', 'user', 'Athlete Profile'], ['settings', 'settings', 'Settings'], ['install', 'phone', L('Installer BARPATH', 'Install BARPATH')]] },
 ];
-const TABS = [['overview', 'home', 'Home'], ['planner', 'calendar', 'Planner'], ['log', 'play', 'Train'], ['videos', 'film', 'Video'], ['more', 'more', 'More']];
+const TABS = [['overview', 'home', 'Home'], ['planner', 'calendar', 'Planner'], ['log', 'play', 'Train'], ['analyse', 'scan', 'Vidéo'], ['more', 'more', 'More']];
 const routeAllowed = r => { for (const g of ROUTES()) for (const i of g.items) if (i[0] === r) return !(i[3] === 'coach' && !isCoach()); return false; };
 
 UI.shell = function () {

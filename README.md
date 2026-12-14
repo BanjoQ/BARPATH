@@ -11,7 +11,9 @@ Google Pixel / Android (Chrome) et ordinateur. Aucune donnée n'est envoyée sur
 **Performance Studio** (programme « Road to 145 kg ») : macrocycle 14/12/2026 → 13/02/2027, planification,
 saisie des séances, charges du jour, PR, readiness, analyses, centre de compétition, Export Studio (12 modèles).
 
-**Motion Intelligence** (nouveau) :
+**Analyse vidéo (onglet « Vidéo »)** : choisir une vidéo → vérifier le disque → l'analyse se dessine en direct pendant la lecture → note globale /100 avec les critères, la correction prioritaire et le revisionnage annoté.
+
+**Outils avancés** :
 
 | Module | Contenu |
 |---|---|
@@ -73,4 +75,4 @@ vendor/mediapipe/pose/   MediaPipe Pose 0.5.1675469404 (Apache-2.0), fichiers no
 icons/      icônes PWA            docs/  documentation          tools/  validation synthétique
 ```
 
-Version : 2.0.0 · schéma de données 2.
+Version : 2.1.0 · schéma de données 2.

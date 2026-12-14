@@ -104,12 +104,13 @@ MA.run = async function (A, { onProgress = () => { }, signal = { aborted: false 
   const stage = (st, p, extra) => onProgress({ stage: st, p, extra });
   let usePose = CAPS.poseAvailable && A.usePose !== false; if (usePose) { stage('pose-init', 0); try { await POSE.init(A.mode === 'advanced' ? 1 : 0); POSE.reset(); } catch (e) { usePose = false; A.poseError = e.message; } }
   A.hasPoseEngine = usePose; A.poseFps = usePose ? A.analysisFps / poseEvery : null;
-  const hasBar = c.discPx && c.discX != null; const s = hasBar ? Math.min(1, Math.max(0.12, 24 / c.discPx)) : 0.5; const W = MA.worker();
+  const hasBar = c.discPx && c.discX != null; const rTrack = hasBar ? c.discPx * 0.5 : 20; // track the inner half of the plate (rigid with the bar, little background)
+  const s = hasBar ? Math.min(1, Math.max(0.12, 24 / rTrack)) : 0.5; const W = MA.worker();
   const poseCanvas = document.createElement('canvas'); const roi = c.roi && c.roi.w > 20 ? c.roi : null;
   const pScale = Math.min(1, 640 / Math.max(roi ? roi.w : DW, roi ? roi.h : DH)); poseCanvas.width = Math.round((roi ? roi.w : DW) * pScale); poseCanvas.height = Math.round((roi ? roi.h : DH) * pScale); const pg = poseCanvas.getContext('2d');
   let start = resume ? raw.next : 0; const slow = A.video.slowFactor || 1;
   const bgPatch = (f, bx, by) => { const corners = [[.12, .12], [.88, .12], [.12, .88], [.88, .88]].map(([u, w2]) => ({ x: u * f.w, y: w2 * f.h })); const far = corners.filter(p => !roi || !(p.x / s > roi.x && p.x / s < roi.x + roi.w && p.y / s > roi.y && p.y / s < roi.y + roi.h)).sort((q, r) => Math.hypot(r.x - bx * s, r.y - by * s) - Math.hypot(q.x - bx * s, q.y - by * s))[0]; return far ? { x: far.x, y: far.y, s: Math.max(15, Math.round(c.discPx * s * 1.6)) } : null; };
-  const initAt = async (k, bx, by) => { await VIO.seek(vid, ft[idx[k]] + 0.25 / fps); const f = MA.frameRGBA(vid, DW, DH, s); await W.call({ type: 'init', rgba: f.rgba, w: f.w, h: f.h, x: bx * s - 0.5, y: by * s - 0.5, r: c.discPx * s, t: ft[idx[k]] / slow, bg: bgPatch(f, bx, by) }, [f.rgba]); };
+  const initAt = async (k, bx, by) => { await VIO.seek(vid, ft[idx[k]] + 0.25 / fps); const f = MA.frameRGBA(vid, DW, DH, s); await W.call({ type: 'init', rgba: f.rgba, w: f.w, h: f.h, x: bx * s - 0.5, y: by * s - 0.5, r: rTrack * s, t: ft[idx[k]] / slow, bg: bgPatch(f, bx, by) }, [f.rgba]); };
   const putBar = (k, r, sc) => { raw.bar.x[k] = r.res.x == null ? null : (r.res.x + 0.5) / s; raw.bar.y[k] = r.res.y == null ? null : (r.res.y + 0.5) / s; raw.bar.score[k] = r.res.score; raw.bar.status[k] = r.res.status; raw.cam.dx[k] = r.cam ? r.cam.dx / s : null; raw.cam.dy[k] = r.cam ? r.cam.dy / s : null; };
   if (hasBar) { let bx = c.discX, by = c.discY, k0 = start;
     if (resume) { for (let k = start - 1; k >= 0; k--) if (raw.bar.x[k] != null) { bx = raw.bar.x[k]; by = raw.bar.y[k]; k0 = k; break; } }
@@ -201,7 +202,11 @@ MA.finalize = async function (A, raw, onProgress = () => { }) {
   if (A.mode === 'quick' && S.pose && A.poseFps && A.analysisFps > A.poseFps * 1.5) warnings.push(L(`Pose échantillonnée à ${Math.round(A.poseFps)} Hz puis interpolée (analyse rapide).`, `Pose sampled at ${Math.round(A.poseFps)} Hz then interpolated (quick analysis).`));
   if (cls && cls.movement && A.movement && cls.movement !== A.movement && cls.confidence >= .6) warnings.push(L(`Classification heuristique : le mouvement ressemble à « ${(BIO.move(cls.movement) || {}).name} » (confiance ${Math.round(cls.confidence * 100)} %). À confirmer.`, `Heuristic classification: movement looks like "${(BIO.move(cls.movement) || {}).name}" (confidence ${Math.round(cls.confidence * 100)}%). Please confirm.`));
   if (!reps.length) warnings.push(L('Aucune répétition détectée dans la fenêtre analysée.', 'No repetition detected in the analysed window.'));
-  A.result = { reps, dqs: dq.dqs, dqsParts: dq.parts, unit: S.unit, view, viewAuto: S.view, side: S.side, fps: S.fps, origFps: A.video.fps, hasPose: !!S.pose, classification: cls, warnings, filter: S.filter, poseFilter: S.pose ? S.pose.filter : null, n: S.n };
+  // plausibility of the metric scale (a wrong plate circle makes every distance and velocity wrong)
+  let calibSuspect = false; if (S.unit === 'm') reps.forEach(r => { const m = id => r.metrics[id] ? r.metrics[id].v : null; const out = (v, a, b) => v != null && (v < a || v > b);
+    if (out(m('sq_depth'), 0.12, 1.0) || out(m('bar_h_max'), 0.3, 1.9) || out(m('dip_depth'), 0.02, 0.35) || out(m('bar_vy_max'), 0.1, 3.6) || out(m('sq_mcv'), 0.05, 2.5)) calibSuspect = true; });
+  if (calibSuspect) warnings.unshift(L('Échelle douteuse : les distances et vitesses mesurées ne sont pas réalistes. Vérifiez que le cercle épouse bien le bord du disque de 450 mm (curseur « Taille du cercle »), puis relancez.', 'Implausible scale: measured distances and velocities are unrealistic. Check that the circle follows the edge of the 450 mm plate ("Circle size" slider), then rerun.'));
+  A.result = { reps, calibSuspect, dqs: dq.dqs, dqsParts: dq.parts, unit: S.unit, view, viewAuto: S.view, side: S.side, fps: S.fps, origFps: A.video.fps, hasPose: !!S.pose, classification: cls, warnings, filter: S.filter, poseFilter: S.pose ? S.pose.filter : null, n: S.n };
   A.reviewRequired = !reps.length || (dq.dqs != null && dq.dqs < 40) || reps.every(r => r.score.mqs == null) || (cls && A.movement && cls.movement !== A.movement && cls.confidence >= .6);
   A.status = 'completed'; A.progress = null; A.engines = MA.engines(); stage('report', .5); A.report = COACH.report(A); stage('report', 1);
   MA.save(A); MA.syncVideo(A); return A;
@@ -238,7 +243,7 @@ MA.runQueue = async function (mode) {
       const v = BP.S.motion.videos.find(x => x.id === item.videoId); if (!v || !v.hasMedia) { item.status = 'error'; item.error = L('Média absent', 'Media missing'); commit(); continue; }
       item.status = 'running'; MA.batch.current = item; commit(); MA.batchEmit();
       try { let A = item.analysisId ? BP.S.motion.analyses.find(a => a.id === item.analysisId) : null;
-        if (!A) { A = MA.create(v, { mode: mode || 'quick', range: { t0: 0, t1: Math.min(v.duration, 30) } }); const blob = await getVideoBlob(v.id); const vid = await VIO.load(blob); await VIO.seek(vid, Math.min(v.duration * 0.05, 0.3)); const cands = await MA.detectDisc(vid); VIO.release(vid);
+        if (!A) { A = MA.create(v, { mode: mode || 'quick', range: { t0: 0, t1: Math.min(v.duration, 30) } }); const blob = await getVideoBlob(v.id); const vid = await VIO.load(blob); await VIO.seek(vid, Math.min(v.duration * 0.05, 0.3)); let cands = await MA.detectDisc(vid); if (cands.length > 1 && typeof SA !== 'undefined') { try { cands = await SA.motionRank(vid, cands, Math.min(v.duration * 0.05, 0.3)); } catch (e) { } } VIO.release(vid);
           if (cands[0] && cands[0].score >= 0.45) { Object.assign(A.calib, { method: 'disc', discX: cands[0].x, discY: cands[0].y, discPx: cands[0].r, startT: Math.min(v.duration * 0.05, 0.3), auto: true, autoScore: cands[0].score }); MA.applyCalib(A.calib); } else { A.calib.method = 'none'; A.batchNote = L('Disque non détecté automatiquement : tracking de barre à placer manuellement.', 'Disc not detected automatically: bar tracking needs manual placement.'); }
           if (!v.movement) A.movement = null; MA.save(A); item.analysisId = A.id; }
         const ctl = { aborted: false }; MA.batch.ctl = ctl; const res = await MA.run(A, { signal: ctl, onProgress: p => { item.progress = p; MA.batchEmit(); } });

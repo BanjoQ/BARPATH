@@ -105,6 +105,8 @@ MV.repMetricRows = (A, rep) => Object.entries(rep.metrics || {}).map(([id, m]) =
 MV.unitTxt = (A, r) => BIO.unitLabel(r.unit, { unit: A.result ? A.result.unit : 'm' });
 MV.athleteVideos = () => MI.videos().slice().sort((a, b) => (b.realDate || b.importedAt || '').localeCompare(a.realDate || a.importedAt || ''));
 MV.analysisLabel = A => { const v = MI.videoOf(A) || {}; return `${MV.moveName(A.movement)}${A.load ? ' ' + fmtKg(A.load) + ' kg' : ''} · ${MV.dateTxt(v)}`; };
+MV.PH_FR = { Setup: 'Départ', 'Setup / Rack': 'Départ', 'First Pull': '1er tirage', Transition: 'Transition', 'Second Pull': '2e tirage', 'Turnover / Pull Under': 'Passage sous la barre', Catch: 'Réception', 'Split Catch / Lockout': 'Réception fendue', 'Stabilization / Recovery': 'Stabilisation', Dip: 'Flexion', Drive: 'Impulsion', 'Push Under': 'Passage sous la barre', 'Press-out': 'Poussée', Lockout: 'Verrouillage', Descent: 'Descente', Ascent: 'Remontée', Finish: 'Fin' };
+MV.ph = n => n == null ? n : BP.lang === 'en' ? n : (MV.PH_FR[n] || n);
 MV.trackName = s => ({ measured: L('mesuré', 'measured'), reacquired: L('réacquis', 'reacquired'), lost: L('perdu', 'lost'), missing: L('absent', 'missing'), interpolated: L('interpolé', 'interpolated') }[s] || s || '—');
 MV.fitStage = (stage, w, h) => { if (!stage || !w || !h) return; if (h > w) { stage.style.maxWidth = `max(280px, calc(72vh * ${(w / h).toFixed(4)}))`; stage.style.marginInline = 'auto'; } else { stage.style.maxWidth = ''; stage.style.marginInline = ''; } };
 MV.wakeLock = async on => { try { if (on && 'wakeLock' in navigator) MV._wl = await navigator.wakeLock.request('screen'); else if (!on && MV._wl) { await MV._wl.release(); MV._wl = null; } } catch (e) { } };

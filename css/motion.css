@@ -153,3 +153,5 @@ body.mi-simple .mi-expert-only{display:none!important}
 .sa-items div{display:flex;gap:8px;flex-wrap:wrap}
 .sa-items .meta{margin-left:auto}
 @media (max-width:1000px){.sa-grid{grid-template-columns:1fr}.sa-stage video{max-height:52vh}}
+
+.sa-stage{touch-action:pan-y}.sa-stage canvas{pointer-events:auto;cursor:crosshair}.sa-nudge{display:inline-flex;gap:4px;margin-left:auto}

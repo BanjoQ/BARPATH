@@ -16,7 +16,7 @@ SCORE.DEFAULTS = () => ({
     { id: 'transition', name: 'Transition', w: 10, crits: [crit('bar_v_dip', { type: 'max', good: 15, mod: 30 }), crit('t_transition', 'baseline')] },
     { id: 'second', name: 'Second Pull & Extension', w: 20, crits: [crit('bar_vy_max', 'baseline', { better: 'higher' }), crit('knee_ext', { type: 'min', good: 165, mod: 155 }), crit('hip_ext', { type: 'min', good: 170, mod: 160 }), crit('hip_dx_second', 'baseline')] },
     { id: 'barpath', name: 'Bar Path Efficiency', w: 15, crits: [crit('bar_x_fwd', { type: 'max', good: 0.03, mod: 0.06 }), crit('bar_vx_fwd', 'baseline', { better: 'lower' })] },
-    { id: 'under', name: 'Pull Under & Timing', w: 15, crits: [crit('t_under', 'baseline', { better: 'lower' }), crit('bar_drop', 'baseline')] },
+    { id: 'under', name: 'Pull Under & Timing', w: 15, crits: [crit('t_under', 'baseline', { better: 'lower' }), crit('bar_drop', 'baseline', { fallback: { type: 'max', good: 0.12, mod: 0.2 } })] },
     { id: 'catch', name: 'Catch & Lockout', w: 20, crits: [crit('elbow_catch', { type: 'min', good: 170, mod: 160 }), crit('t_lockout', { type: 'max', good: 0.05, mod: 0.15 }), crit('bar_mf_catch', { type: 'abs', good: 0.05, mod: 0.10 }), crit('bar_x_catch', { type: 'range', good: [-0.20, 0.02], mod: [-0.28, 0.05] })] },
     { id: 'stab', name: 'Stabilization', w: 10, crits: [crit('t_stab', { type: 'max', good: 0.4, mod: 0.8 }), crit('stab_corr', { type: 'max', good: 0.03, mod: 0.06 })] }],
   floor_rack: [
@@ -24,23 +24,23 @@ SCORE.DEFAULTS = () => ({
     { id: 'transition', name: 'Transition', w: 10, crits: [crit('bar_v_dip', { type: 'max', good: 15, mod: 30 }), crit('t_transition', 'baseline')] },
     { id: 'second', name: 'Second Pull & Extension', w: 25, crits: [crit('bar_vy_max', 'baseline', { better: 'higher' }), crit('knee_ext', { type: 'min', good: 165, mod: 155 }), crit('hip_ext', { type: 'min', good: 170, mod: 160 })] },
     { id: 'barpath', name: 'Bar Path Efficiency', w: 15, crits: [crit('bar_x_fwd', { type: 'max', good: 0.03, mod: 0.06 })] },
-    { id: 'under', name: 'Turnover & Timing', w: 15, crits: [crit('t_under', 'baseline', { better: 'lower' }), crit('bar_drop', 'baseline')] },
+    { id: 'under', name: 'Turnover & Timing', w: 15, crits: [crit('t_under', 'baseline', { better: 'lower' }), crit('bar_drop', 'baseline', { fallback: { type: 'max', good: 0.12, mod: 0.2 } })] },
     { id: 'catch', name: 'Rack Reception', w: 15, crits: [crit('bar_mf_catch', { type: 'abs', good: 0.05, mod: 0.10 }), crit('bar_x_catch', { type: 'range', good: [-0.20, 0.02], mod: [-0.28, 0.05] })] },
     { id: 'stab', name: 'Stabilization', w: 10, crits: [crit('t_stab', { type: 'max', good: 0.4, mod: 0.8 }), crit('stab_corr', { type: 'max', good: 0.03, mod: 0.06 })] }],
   jerk: [
     { id: 'setup', name: 'Setup', w: 5, crits: [crit('trunk_catch', 'baseline')] },
-    { id: 'dip', name: 'Dip Mechanics', w: 20, crits: [crit('dip_trunk', { type: 'abs', good: 3, mod: 7 }), crit('dip_dx', { type: 'abs', good: 0.015, mod: 0.03 }), crit('dip_depth', 'baseline'), crit('dip_hip_dx', 'baseline')] },
+    { id: 'dip', name: 'Dip Mechanics', w: 20, crits: [crit('dip_trunk', { type: 'abs', good: 3, mod: 7 }), crit('dip_dx', { type: 'abs', good: 0.015, mod: 0.03 }), crit('dip_depth', 'baseline', { fallback: { type: 'range', good: [0.07, 0.15], mod: [0.05, 0.19] } }), crit('dip_hip_dx', 'baseline')] },
     { id: 'drive', name: 'Drive Mechanics', w: 25, crits: [crit('drive_dx', { type: 'abs', good: 0.02, mod: 0.04 }), crit('bar_vy_max', 'baseline', { better: 'higher' }), crit('t_dip_to_v', 'baseline')] },
     { id: 'pushunder', name: 'Push Under & Timing', w: 20, crits: [crit('t_under', 'baseline', { better: 'lower' }), crit('bar_x_catch', { type: 'abs', good: 0.03, mod: 0.06 })] },
     { id: 'lockout', name: 'Lockout', w: 15, crits: [crit('elbow_catch', { type: 'min', good: 170, mod: 160 }), crit('t_lockout', { type: 'max', good: 0.05, mod: 0.15 })] },
-    { id: 'split', name: 'Split Position', w: 10, crits: [crit('split_len', 'baseline'), crit('front_knee', 'baseline'), crit('bar_mf_catch', { type: 'abs', good: 0.04, mod: 0.08 })] },
+    { id: 'split', name: 'Split Position', w: 10, crits: [crit('split_len', 'baseline'), crit('front_knee', 'baseline', { fallback: { type: 'range', good: [80, 110], mod: [70, 120] } }), crit('bar_mf_catch', { type: 'abs', good: 0.04, mod: 0.08 })] },
     { id: 'stab', name: 'Stabilization', w: 5, crits: [crit('t_stab', { type: 'max', good: 0.4, mod: 0.8 }), crit('stab_corr', { type: 'max', good: 0.03, mod: 0.06 })] }],
   press: [
-    { id: 'dip', name: 'Dip Mechanics', w: 30, crits: [crit('dip_trunk', { type: 'abs', good: 3, mod: 7 }), crit('dip_dx', { type: 'abs', good: 0.015, mod: 0.03 }), crit('dip_depth', 'baseline')] },
+    { id: 'dip', name: 'Dip Mechanics', w: 30, crits: [crit('dip_trunk', { type: 'abs', good: 3, mod: 7 }), crit('dip_dx', { type: 'abs', good: 0.015, mod: 0.03 }), crit('dip_depth', 'baseline', { fallback: { type: 'range', good: [0.07, 0.15], mod: [0.05, 0.19] } })] },
     { id: 'drive', name: 'Drive Mechanics', w: 40, crits: [crit('drive_dx', { type: 'abs', good: 0.02, mod: 0.04 }), crit('bar_vy_max', 'baseline', { better: 'higher' })] },
     { id: 'lockout', name: 'Lockout', w: 30, crits: [crit('elbow_catch', { type: 'min', good: 170, mod: 160 }), crit('stab_corr', { type: 'max', good: 0.03, mod: 0.06 })] }],
   squat: [
-    { id: 'depth', name: 'Depth & Position', w: 40, crits: [crit('sq_depth', 'baseline'), crit('knee_bottom', 'baseline'), crit('trunk_catch', 'baseline')] },
+    { id: 'depth', name: 'Depth & Position', w: 40, crits: [crit('sq_depth', 'baseline'), crit('knee_bottom', 'baseline', { fallback: { type: 'max', good: 90, mod: 105 } }), crit('trunk_catch', 'baseline', { fallback: { type: 'max', good: 45, mod: 60 } })] },
     { id: 'velocity', name: 'Concentric Velocity', w: 60, crits: [crit('sq_mcv', 'baseline', { better: 'higher' }), crit('sq_t_asc', 'baseline', { better: 'lower' })] }],
   pull: [
     { id: 'first', name: 'First Pull', w: 30, crits: [crit('bar_x_first', { type: 'range', good: [-0.08, 0.01], mod: [-0.12, 0.03] }), crit('bar_mf_start', { type: 'abs', good: 0.04, mod: 0.08 })] },
@@ -70,7 +70,7 @@ SCORE.rep = function (A, S, rep, baselines) {
         const tg = target[c.metric]; const bl = baselines && baselines[c.metric];
         if (tg && (tg.lo != null || tg.hi != null)) { ref = { type: 'range', good: [tg.lo ?? -Infinity, tg.hi ?? Infinity], mod: [(tg.lo ?? -Infinity) - Math.abs((tg.hi ?? tg.lo) - (tg.lo ?? tg.hi)) * .5 - 1e-9, (tg.hi ?? Infinity) + Math.abs((tg.hi ?? tg.lo) - (tg.lo ?? tg.hi)) * .5 + 1e-9] }; refLabel = L('Cible technique du coach', 'Coach technical target'); score = SCORE.evalRef(m.v, ref); }
         else if (bl && bl.n >= 5 && bl.unit === S.unit) { const spread = Math.max((bl.q3 - bl.q1) / 1.349, Math.abs(bl.median) * 0.03, 1e-6); const z = (m.v - bl.median) / spread; const zz = c.better === 'higher' ? Math.max(0, -z) : c.better === 'lower' ? Math.max(0, z) : Math.abs(z); score = zz <= 1 ? 100 : zz <= 2 ? 100 - 50 * (zz - 1) : Math.max(0, 50 - 50 * (zz - 2)); dev = m.v - bl.median; ref = bl; refLabel = L(`Référentiel individuel (n = ${bl.n}, ${bl.label})`, `Individual reference (n = ${bl.n}, ${bl.label})`); }
-        else if (c.ref !== 'baseline') { ref = SCORE.convertTol(c.ref, S.unit, c.metric); if (ref) { score = SCORE.evalRef(m.v, ref); refLabel = L('Tolérance générale (hypothèse de coaching)', 'General tolerance (coaching hypothesis)') + (ref.converted ? L(' — convertie en D (disque 450 mm supposé)', ' — converted to D (450 mm disc assumed)') : ''); } }
+        else if (c.ref !== 'baseline' || c.fallback) { ref = SCORE.convertTol(c.ref !== 'baseline' ? c.ref : c.fallback, S.unit, c.metric); if (ref) { score = SCORE.evalRef(m.v, ref); refLabel = L('Tolérance générale (hypothèse de coaching)', 'General tolerance (coaching hypothesis)') + (ref.converted ? L(' — convertie en D (disque 450 mm supposé)', ' — converted to D (450 mm disc assumed)') : ''); } }
       }
       const st = SCORE.status(score); checklist.push({ dim: d.name, metric: c.metric, value: m ? m.v : null, i: m ? m.i : null, t: m ? m.t : null, ref, refLabel, dev, score: score == null ? null : Math.round(score), status: st, conf });
       if (score != null) { ds += score; dn++; covW += per; } }

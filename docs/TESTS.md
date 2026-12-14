@@ -37,6 +37,23 @@ Détection automatique du disque (Hough + ajustement de cercle) sur la vidéo de
 Ce que ces tests **ne valident pas** : l'estimation de pose et les métriques qui en dépendent (angles, relation barre-corps,
 passage des genoux mesuré, verrouillage), ni le comportement sur de vraies vidéos (disques masqués, reflets, perspective).
 
+## 1 bis. Version 2.2 — vidéos réelles et détection du disque
+
+Vidéos réelles d'iPhone (HEVC 1080p 60 i/s, portrait avec rotation dans le conteneur, squats en salle, nombreux disques
+rangés sur des racks et au sol), transcodées en H.264 pour le navigateur de test, analysées par l'écran « Vidéo » :
+
+| Contrôle | Résultat |
+|---|---|
+| Disque proposé automatiquement | disque de la barre retenu ; le disque rangé sur le rack (meilleur cercle détecté, score 0,84) est écarté car **immobile** pendant la vidéo |
+| Correction manuelle | toucher un autre disque = sélection ; toucher dans le cercle = déplacer le centre ; glisser le cercle ; curseur de taille — tous vérifiés |
+| Suivi du disque | 0 image perdue sur 358 (vidéo 1) et 360 (vidéo 2, fichier pivoté) |
+| Posture | athlète détecté sur 125 à 158 images, orientation déterminée automatiquement |
+| Mesures (squat arrière) | amplitude 0,78–0,82 m, vitesse moyenne concentrique 0,98–1,21 m/s : valeurs plausibles |
+| Contrôle d'échelle | un cercle de mauvaise taille produit l'avertissement « Échelle douteuse » et une fiabilité faible |
+
+Le suivi porte désormais sur la moitié centrale du disque (moins d'arrière-plan) : sur la vidéo synthétique de référence,
+erreur moyenne de suivi 0,37 px (au lieu de 0,57) et RMSE de vitesse verticale 0,021 m/s.
+
 ## 2. Moteur de pose (MediaPipe Pose)
 
 * Chargement local des fichiers WASM / modèle depuis `vendor/` : OK (≈ 0,3 s).

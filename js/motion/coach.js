@@ -47,7 +47,7 @@ COACH.report = function (A) {
   const date = v.realDate || todayISO(); const wk = COACH.phaseAt(date); const P = KB.PERIOD(wk ? wk.phaseKey : null); out.period = { phase: wk ? wk.phase : null, focus: P.focus, allowChange: P.allowChange };
   // Priority corrections (1 to 3), cues adapted to the athlete's history
   trig.slice(0, P.allowChange ? 3 : 1).forEach((r, k) => { const ranked = MI.bestCue(r.cues, A.athleteId); const cue = ranked[0] ? ranked[0].c : r.cues[0]; const tm = metrics[r.target]; const ck = check[r.target]; const reg = BIO.reg(r.target);
-    out.corrections.push({ rule: r.id, fault: r.obs(ctx), phase: r.phase, impact: L(`Dimension « ${(ck || {}).dim || r.phase} » (pondération ${dimW[(ck || {}).dim] || '—'} %)`, `Dimension "${(ck || {}).dim || r.phase}" (weight ${dimW[(ck || {}).dim] || '—'}%)`), cue, objective: reg ? L(`Ramener ${MI.metricName(r.target)} dans la zone de référence`, `Bring ${MI.metricName(r.target)} back within the reference zone`) + (ck && ck.ref ? ` (${COACH.refText(ck, reg, unit)})` : '') : '', metric: r.target, initial: tm ? tm.v : null, unit, direction: ['bar_vy_max', 'elbow_catch', 'knee_ext', 'hip_ext'].includes(r.target) ? 'increase' : 'decrease', cueKnown: ranked[0] && ranked[0].known, physTest: r.physTest || null });
+    out.corrections.push({ rule: r.id, fault: r.obs(ctx), phase: r.phase, impact: L(`Dimension « ${COACH.dimName((ck || {}).dim || r.phase)} » (pondération ${dimW[(ck || {}).dim] || '—'} %)`, `Dimension "${(ck || {}).dim || r.phase}" (weight ${dimW[(ck || {}).dim] || '—'}%)`), cue, objective: reg ? L(`Ramener ${MI.metricName(r.target)} dans la zone de référence`, `Bring ${MI.metricName(r.target)} back within the reference zone`) + (ck && ck.ref ? ` (${COACH.refText(ck, reg, unit)})` : '') : '', metric: r.target, initial: tm ? tm.v : null, unit, direction: ['bar_vy_max', 'elbow_catch', 'knee_ext', 'hip_ext'].includes(r.target) ? 'increase' : 'decrease', cueKnown: ranked[0] && ranked[0].known, physTest: r.physTest || null });
     if (!out.cues.includes(cue)) out.cues.push(cue); });
   if (!P.allowChange && trig.length) out.cues = out.cues.slice(0, 1);
   // Corrective exercise prescription (conditional on the training phase)
@@ -74,6 +74,7 @@ COACH.report = function (A) {
   const errs = COACH.validate(out); if (errs.length) out.validationErrors = errs;
   return out;
 };
+COACH.dimName = n => (typeof SA !== 'undefined' && SA.dim) ? SA.dim(n) : n;
 COACH.refText = (c, reg, unit) => { const r = c.ref; if (!r) return ''; const f = v => MI.fmtVal(v, reg.unit, unit); if (r.median != null) return L(`médiane ${f(r.median)}, IQR ${f(r.q1)}–${f(r.q3)}`, `median ${f(r.median)}, IQR ${f(r.q1)}–${f(r.q3)}`); if (r.type === 'max') return `≤ ${f(r.good)}`; if (r.type === 'min') return `≥ ${f(r.good)}`; if (r.type === 'abs') return `|x| ≤ ${f(r.good)}`; if (r.type === 'range') return `${Number.isFinite(r.good[0]) ? f(r.good[0]) : '−∞'} … ${Number.isFinite(r.good[1]) ? f(r.good[1]) : '+∞'}`; return ''; };
 
 /* ---------------- Interactive analytical assistant (local, intent-based) ---------------- */

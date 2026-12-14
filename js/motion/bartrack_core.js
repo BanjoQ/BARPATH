@@ -64,12 +64,15 @@ BTC.hough = function (g, w, h, rmin, rmax, roi) {
   const cands = []; const win = Math.max(3, Math.round(rmin * 0.8));
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const v = acc[y * w + x]; if (v <= 0) continue; let isMax = true; for (let dy = -2; dy <= 2 && isMax; dy++) for (let dx = -2; dx <= 2; dx++) { const yy = y + dy, xx = x + dx; if (yy < 0 || xx < 0 || yy >= h || xx >= w) continue; if (acc[yy * w + xx] > v) { isMax = false; break; } } if (isMax) cands.push({ x, y, v }); }
   cands.sort((a, b) => b.v - a.v); const out = [];
-  for (const c of cands) { if (out.length >= 6) break; if (out.some(o => Math.hypot(o.x - c.x, o.y - c.y) < win)) continue;
+  for (const c of cands) { if (out.filter(o => !o.concentric).length >= 6) break; if (out.some(o => !o.concentric && Math.hypot(o.x - c.x, o.y - c.y) < win)) continue;
     // radius estimate: histogram of edge distances with gradient pointing to/away from centre
     const hist = new Float32Array(rmax + 2); let support = 0;
     for (let r = rmin; r <= rmax; r++) { const nS = Math.max(16, Math.round(2 * Math.PI * r)); let hits = 0; for (let k = 0; k < nS; k++) { const a = 2 * Math.PI * k / nS; const px = Math.round(c.x + Math.cos(a) * r), py = Math.round(c.y + Math.sin(a) * r); if (px < 1 || py < 1 || px >= w - 1 || py >= h - 1) continue; const i = py * w + px; if (mag[i] < thr) continue; const dot = Math.abs((gx[i] * Math.cos(a) + gy[i] * Math.sin(a)) / mag[i]); if (dot > 0.8) hits++; } hist[r] = hits / nS; }
     let br = rmin; for (let r = rmin; r <= rmax; r++) if (hist[r] > hist[br]) br = r; support = hist[br];
-    out.push({ x: c.x, y: c.y, r: br, score: Math.min(1, support), votes: c.v }); }
+    out.push({ x: c.x, y: c.y, r: br, score: Math.min(1, support), votes: c.v });
+    // concentric circles around the same centre (plate edge around a hub / label): also report the other radius peaks
+    const peaks = []; for (let r = rmin + 2; r <= rmax - 2; r++) { const v = hist[r]; if (r === br || v < 0.22 || Math.abs(r - br) < Math.max(4, br * 0.25)) continue; let pk = true; for (let d = -2; d <= 2; d++) if (d && hist[r + d] > v) { pk = false; break; } if (pk) peaks.push({ r, v }); }
+    peaks.sort((a, b) => b.v - a.v).slice(0, 2).forEach(pk => out.push({ x: c.x, y: c.y, r: pk.r, score: Math.min(1, pk.v), votes: c.v, concentric: true })); }
   return out.filter(o => o.score > 0.15).sort((a, b) => b.score - a.score);
 };
 // Sub-pixel circle refinement: maximise the mean radial gradient along the circle (edge fit), coordinate search

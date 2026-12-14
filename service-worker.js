@@ -1,7 +1,7 @@
 /* BARPATH service worker — offline cache of the application shell.
    Data (programme, logs, videos, analyses) never goes through the service worker:
    it stays in IndexedDB on the device. */
-const VERSION = '2.1.0';
+const VERSION = '2.2.0';
 const SHELL = 'barpath-shell-' + VERSION;
 const ENGINE = 'barpath-engine-mediapipe-pose-0.5.1675469404';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './css/styles.css', './css/motion.css',

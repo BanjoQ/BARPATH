@@ -3,7 +3,7 @@
 ## 0. Le plus simple : onglet « Vidéo » (Analyse vidéo)
 
 1. **Choisir une vidéo** (filmée de profil).
-2. Vérifier que le **cercle bleu** entoure le disque (sinon, touchez le centre du disque), choisir le mouvement, éventuellement la charge.
+2. Vérifier que le **cercle bleu** entoure le disque **de la barre**. L'application choisit le disque qui bouge pendant la vidéo (les disques rangés sont écartés) et montre les autres disques trouvés en blanc. Pour corriger : touchez un autre disque, touchez le centre du bon disque, ou faites glisser le cercle ; ajustez la taille avec le curseur pour que le cercle épouse le bord du disque (450 mm). Choisissez le mouvement, éventuellement la charge.
 3. **Lancer l'analyse** : la vidéo défile au ralenti et l'analyse se dessine en direct (trajectoire de la barre, squelette, hauteur, vitesse).
 4. **Rapport** : note globale /100, fiabilité, correction prioritaire avec sa consigne, chiffres clés, note par critère (touchez un critère pour le détail),
    puis « Revoir avec l'analyse ». Les analyses récentes restent accessibles depuis le même écran.
